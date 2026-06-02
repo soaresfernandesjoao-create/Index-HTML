@@ -1,35 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Web site created using @vitejs/plugin-react"
-    />
-    <link rel="apple-touch-icon" href="/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="/manifest.json" />
-    <title>React App</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agro Sustentável Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8f5e9;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #2e7d32; }
+    .question { margin: 20px 0; }
+    button {
+      background-color: #66bb6a;
+      border: none;
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+      color: white;
+      border-radius: 5px;
+    }
+    button:hover { background-color: #388e3c; }
+    #result { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🌱 Agro Sustentável Quiz</h1>
+  <div id="quiz"></div>
+  <div id="result"></div>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+  <script>
+    const questions = [
+      {
+        q: "Qual prática ajuda a preservar o solo?",
+        options: ["Queimada", "Rotação de culturas", "Uso excessivo de agrotóxicos"],
+        answer: 1
+      },
+      {
+        q: "Qual fonte de energia é renovável?",
+        options: ["Carvão", "Solar", "Petróleo"],
+        answer: 1
+      },
+      {
+        q: "O que reduz o desperdício de água?",
+        options: ["Irrigação por gotejamento", "Irrigação por inundação", "Uso sem controle"],
+        answer: 0
+      }
+    ];
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-  </body>
-  <script type="module" src="/src/index.jsx"></script>
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        document.getElementById("quiz").innerHTML = `
+          <div class="question">
+            <p>${q.q}</p>
+            ${q.options.map((opt, i) => `<button onclick="checkAnswer(${i})">${opt}</button>`).join("")}
+          </div>
+        `;
+      } else {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("result").innerText = `Você acertou ${score} de ${questions.length} perguntas!`;
+      }
+    }
+
+    function checkAnswer(i) {
+      if (i === questions[current].answer) score++;
+      current++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
 </html>
