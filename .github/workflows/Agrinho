@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Agro Sustentável Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e8f5e9;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #2e7d32; }
+    .question { margin: 20px 0; }
+    button {
+      background-color: #66bb6a;
+      border: none;
+      padding: 10px;
+      margin: 5px;
+      cursor: pointer;
+      color: white;
+      border-radius: 5px;
+    }
+    button:hover { background-color: #388e3c; }
+    #result { font-weight: bold; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>🌱 Agro Sustentável Quiz</h1>
+  <div id="quiz"></div>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "Qual prática ajuda a preservar o solo?",
+        options: ["Queimada", "Rotação de culturas", "Uso excessivo de agrotóxicos"],
+        answer: 1
+      },
+      {
+        q: "Qual fonte de energia é renovável?",
+        options: ["Carvão", "Solar", "Petróleo"],
+        answer: 1
+      },
+      {
+        q: "O que reduz o desperdício de água?",
+        options: ["Irrigação por gotejamento", "Irrigação por inundação", "Uso sem controle"],
+        answer: 0
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      if (current < questions.length) {
+        const q = questions[current];
+        document.getElementById("quiz").innerHTML = `
+          <div class="question">
+            <p>${q.q}</p>
+            ${q.options.map((opt, i) => `<button onclick="checkAnswer(${i})">${opt}</button>`).join("")}
+          </div>
+        `;
+      } else {
+        document.getElementById("quiz").innerHTML = "";
+        document.getElementById("result").innerText = `Você acertou ${score} de ${questions.length} perguntas!`;
+      }
+    }
+
+    function checkAnswer(i) {
+      if (i === questions[current].answer) score++;
+      current++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
